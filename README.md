@@ -85,6 +85,7 @@ leaves your machine; originals are only read.
 - **One JSON document, one video** (`studio_apply`) — generated scenes (title, counter, bars, terminal, chips,
   end card) and your own footage, timed in beats at the music's BPM, with safe areas for Story, Reels, TikTok and
   Shorts. A dry run returns the beat schedule and warnings without rendering.
+  Follow the [story tutorial](docs/STORY.md) to render one of three sample stories.
 
 **New in 0.10 — music engine**
 

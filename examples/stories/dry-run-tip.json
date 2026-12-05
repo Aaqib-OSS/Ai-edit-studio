@@ -1,0 +1,31 @@
+{
+  "story": {
+    "version": "aes.story/1",
+    "name": "Check before you render",
+    "deliver": "vertical-share",
+    "size": "720",
+    "safeArea": "shorts",
+    "music": { "bpm": 120, "style": "lofi", "seed": 42 },
+    "scenes": [
+      { "id": "hook", "kind": "title", "beats": 8, "lines": ["Check before", "you *render*"] },
+      {
+        "id": "plan",
+        "kind": "terminal",
+        "beats": 16,
+        "title": "Preview the plan",
+        "command": "node cli.mjs studio apply --request tip.json --dry-run true",
+        "output": ["Check the cut times.", "Read the warnings."]
+      },
+      {
+        "id": "review",
+        "kind": "chips",
+        "beats": 16,
+        "title": "Check the timing",
+        "items": ["Scene length", "Reading time", "Drop on a bar"]
+      },
+      { "id": "end", "kind": "card/end", "beats": 8, "title": "Plan, then render", "tagline": "Run the timing check first." }
+    ],
+    "drops": [{ "event": "review.in" }],
+    "sfx": [{ "kind": "pop", "at": { "event": "hook.l1" }, "gain": 0.25 }]
+  }
+}

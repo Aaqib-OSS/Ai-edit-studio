@@ -1,0 +1,22 @@
+{
+  "story": {
+    "version": "aes.story/1",
+    "name": "Lantern project teaser",
+    "deliver": "landscape-share",
+    "size": "720",
+    "music": { "bpm": 100, "style": "synthwave", "seed": 11 },
+    "style": { "accent": "#ffca7e", "accent2": "#a3b4fc" },
+    "scenes": [
+      { "id": "hook", "kind": "title", "beats": 8, "lines": ["Meet *Lantern*"], "sub": "A fictional field notebook" },
+      {
+        "id": "features",
+        "kind": "chips",
+        "beats": 16,
+        "title": "Keep track on the trail",
+        "items": ["Route notes", "Weather log", "Trip checklist"]
+      },
+      { "id": "end", "kind": "card/end", "beats": 8, "title": "Lantern", "tagline": "A notebook for your next walk." }
+    ],
+    "drops": [{ "event": "features.in" }]
+  }
+}

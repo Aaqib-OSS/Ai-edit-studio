@@ -11,6 +11,22 @@ import { findFfmpegTools } from '../src/ffmpeg.mjs';
 const base = (over = {}) => ({ ...STORY_GUIDE.example, size: '720', ...over });
 const scene = (id, extra = {}) => ({ id, kind: 'title', beats: 4, lines: ['Hello *there*'], ...extra });
 
+test('the bundled sample stories compile without warnings or media inputs', async t => {
+  const dir = new URL('../examples/stories/', import.meta.url);
+  const files = (await fs.readdir(dir)).filter(file => file.endsWith('.json')).sort();
+  assert.ok(files.length >= 3, 'the tutorial needs at least three sample requests');
+  for (const file of files) {
+    await t.test(file, async () => {
+      const { story } = JSON.parse(await fs.readFile(new URL(file, dir), 'utf8'));
+      const compiled = compileStory(story);
+      assert.deepEqual(compiled.warnings, []);
+      assert.ok(compiled.music.style);
+      assert.ok(!compiled.music.file);
+      assert.ok(compiled.scenes.every(s => s.kind !== 'footage' && !s.logo));
+    });
+  }
+});
+
 test('the guide example compiles on the beat grid, with events and a drop on a bar line', () => {
   const c = compileStory(base());
   const sum = storySummary(c);

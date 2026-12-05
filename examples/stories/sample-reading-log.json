@@ -1,0 +1,34 @@
+{
+  "story": {
+    "version": "aes.story/1",
+    "name": "Example reading log",
+    "deliver": "vertical-share",
+    "size": "720",
+    "safeArea": "shorts",
+    "music": { "bpm": 120, "style": "pop", "seed": 23 },
+    "style": { "accent": "#83e6bf", "accent2": "#f8cc80" },
+    "scenes": [
+      { "id": "hook", "kind": "title", "beats": 8, "lines": ["A week", "of *reading*"], "sub": "Fictional data for this example" },
+      {
+        "id": "total",
+        "kind": "counter",
+        "beats": 12,
+        "to": 60,
+        "title": "Pages read",
+        "countBeats": 6,
+        "sourceNote": "Fictional sample data"
+      },
+      {
+        "id": "days",
+        "kind": "bars",
+        "beats": 16,
+        "title": "Pages by day",
+        "items": [{ "label": "Monday", "value": 12 }, { "label": "Wednesday", "value": 18 }, { "label": "Friday", "value": 30 }],
+        "highlight": 2,
+        "sourceNote": "Fictional sample data"
+      },
+      { "id": "end", "kind": "card/end", "beats": 8, "title": "Try your own log", "tagline": "Replace the sample values." }
+    ],
+    "drops": [{ "event": "days.in" }]
+  }
+}
