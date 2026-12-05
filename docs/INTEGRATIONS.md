@@ -113,6 +113,9 @@ The server only listens on 127.0.0.1. n8n/Make on the same computer can reach it
 
 ## Shell agents and scripts
 
+To build a video from a JSON file, see the [story tutorial](STORY.md) for
+the `studio apply` dry run, build and render commands.
+
 ```bash
 node cli.mjs studio auto_edit --request job.json --wait
 node cli.mjs studio qc --project <id>
